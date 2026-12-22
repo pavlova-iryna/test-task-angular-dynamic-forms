@@ -35,6 +35,7 @@ jobs:
 
       - run: npm ci
       - run: npm run prettier:all
+      - run: npm run stylelint:all
       - run: npm run lint:all
       - run: npm run test:all:ci
       - run: npm run build

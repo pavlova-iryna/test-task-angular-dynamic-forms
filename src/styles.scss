@@ -16,11 +16,11 @@ html {
 }
 
 body {
-  color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  height: 100%;
   margin: 0;
   padding: 25px;
-  height: 100%;
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface);
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
 }

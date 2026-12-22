@@ -4,6 +4,7 @@
     "node": "26"
   },
   "lint-staged": {
+    "*.{css,scss}": "npx stylelint",
     "*.{md,html,json,css,scss,js,cjs,mjs,ts,tsx,yml,yaml}": "npx prettier --check",
     "*.{js,cjs,mjs,ts,tsx}": "eslint"
   },
@@ -20,6 +21,8 @@
     "prettier:affected:staged": "git diff --name-only --cached --diff-filter=d -z | xargs -0 -r npx prettier --write --ignore-unknown",
     "prettier:all": "npx prettier --check .",
     "prettier:all:fix": "npx prettier --write .",
+    "stylelint:all": "npx stylelint \"**/*.{css,scss}\" --ignore-path .gitignore",
+    "stylelint:all:fix": "npx stylelint \"**/*.{css,scss}\" --ignore-path .gitignore --fix",
     "test:all": "jest",
     "test:all:ci": "jest --ci --coverage"
   },
@@ -56,6 +59,10 @@
     "jest-preset-angular": "17.0.3",
     "lint-staged": "17.7.1",
     "prettier": "3.10.3",
+    "stylelint": "18.2.0",
+    "stylelint-config-clean-order": "10.0.0",
+    "stylelint-config-prettier-scss": "1.0.0",
+    "stylelint-config-standard-scss": "18.0.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0"
   },
