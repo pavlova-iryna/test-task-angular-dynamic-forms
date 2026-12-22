@@ -27,7 +27,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets",
+                "output": "./"
               }
             ],
             "styles": ["src/styles.scss"]
@@ -74,7 +75,7 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "lintFilePatterns": ["libs/**/*.ts", "libs/**/*.html", "src/**/*.ts", "src/**/*.html"]
           }
         }
       }
