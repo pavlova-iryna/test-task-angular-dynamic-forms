@@ -1,6 +1,7 @@
 # Dynamic Forms
 
-A small Angular application exploring a configuration-driven approach to building user interfaces, with a focus on maintainability, type safety, and extensibility.
+A small Angular application exploring a configuration-driven approach to building user interfaces, with a focus on maintainability, type
+safety, and extensibility.
 
 ## Tech Stack
 

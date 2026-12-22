@@ -143,12 +143,7 @@ const globalJSRules = {
         'private-angular-inject',
         { newlinesBetween: 0 },
         'private-angular-inject-store',
-        [
-          'angular-content-child',
-          'angular-content-children',
-          'angular-view-child',
-          'angular-view-children',
-        ],
+        ['angular-content-child', 'angular-content-children', 'angular-view-child', 'angular-view-children'],
         'angular-input',
         'angular-model',
         'angular-output',
@@ -362,7 +357,9 @@ export default tsEslint.config(
     languageOptions: {
       ecmaVersion: 5,
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ['jest.config.ts'],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
 
@@ -390,10 +387,7 @@ export default tsEslint.config(
           type: 'attribute',
         },
       ],
-      '@angular-eslint/prefer-signals': [
-        'error',
-        { preferInputSignals: true, preferQuerySignals: true },
-      ],
+      '@angular-eslint/prefer-signals': ['error', { preferInputSignals: true, preferQuerySignals: true }],
       '@angular-eslint/require-localize-metadata': 'off',
 
       '@typescript-eslint/consistent-type-assertions': 'error',

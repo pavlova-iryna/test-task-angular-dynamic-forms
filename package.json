@@ -3,19 +3,25 @@
   "engines": {
     "node": "26"
   },
+  "lint-staged": {
+    "*.{md,html,json,css,scss,js,cjs,mjs,ts,tsx,yml,yaml}": "npx prettier --check",
+    "*.{js,cjs,mjs,ts,tsx}": "eslint"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "jest",
+    "prepare": "husky",
     "lint:all": "ng lint",
     "lint:all:fix": "ng lint --quiet --fix",
     "prettier:affected:fix": "npm run prettier:affected:changed && npm run prettier:affected:staged",
     "prettier:affected:changed": "git diff --name-only --diff-filter=d -z | xargs -0 -r npx prettier --write --ignore-unknown",
     "prettier:affected:staged": "git diff --name-only --cached --diff-filter=d -z | xargs -0 -r npx prettier --write --ignore-unknown",
     "prettier:all": "npx prettier --check .",
-    "prettier:all:fix": "npx prettier --write ."
+    "prettier:all:fix": "npx prettier --write .",
+    "test:all": "jest",
+    "test:all:ci": "jest --ci --coverage"
   },
   "private": true,
   "dependencies": {
@@ -43,8 +49,10 @@
     "eslint-plugin-rxjs-angular-x": "1.0.1",
     "eslint-plugin-rxjs-x": "1.0.8",
     "globals": "17.15.1",
+    "husky": "9.1.7",
     "jest": "30.5.2",
     "jest-preset-angular": "17.0.3",
+    "lint-staged": "17.7.1",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0"
