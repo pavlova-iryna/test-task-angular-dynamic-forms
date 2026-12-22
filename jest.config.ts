@@ -7,7 +7,7 @@ const config: Config = {
     tsconfig: '<rootDir>/tsconfig.spec.json',
   }),
   clearMocks: false,
-  collectCoverageFrom: ['<rootDir>/src/**/*.ts', '!**/main.ts', '!**/*.(config|routes|d).ts'],
+  collectCoverageFrom: ['<rootDir>/libs/**/*.ts', '<rootDir>/src/**/*.ts', '!**/main.ts', '!**/*.(config|routes|d).ts'],
   coverageDirectory: '<rootDir>/reports/coverage/',
   coveragePathIgnorePatterns: ['/node_modules/', '__mocks__'],
   coverageProvider: 'v8',
