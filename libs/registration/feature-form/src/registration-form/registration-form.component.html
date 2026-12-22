@@ -1,1 +1,8 @@
-<p>registration-form works!</p>
+<mat-form-field>
+  <mat-label>Enter your email</mat-label>
+  <input [formField]="form.fullName" matInput />
+
+  @for (error of form.fullName().errors(); track error) {
+    <mat-error>{{ error.message }}</mat-error>
+  }
+</mat-form-field>
